@@ -1,0 +1,20 @@
+services:
+  micaserita-api:
+    image: oscar19ct/micaserita-api:latest
+    container_name: micaserita-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DATABASE_URL=sqlite:////app/data/mi_caserita.db
+      - DEBUG=False
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    ports:
+      - "0.0.0.0:8002:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
